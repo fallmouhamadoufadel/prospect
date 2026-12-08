@@ -101,7 +101,90 @@ const previews = {
       </div>
     `,
   },
+  'vs-noel': {
+    title: 'Démo en direct : Pack 5 animations de Noël (3 000 FCFA)',
+    html: `
+      <p>Aperçu d'une scène animée de Noël (livrée en MP4, GIF ou page autonome) :</p>
+      <canvas id="studioCanvas" class="studio-canvas"></canvas>
+      <div style="margin-top:16px;text-align:right;">
+        <button class="btn btn-primary btn-sm" onclick="window.open('https://wa.me/${whatsappNumber}?text=' + encodeURIComponent('Bonjour Thiès Digital Lab, je veux acheter le Pack 5 animations de Noël (3 000 FCFA).'), '_blank')">Acheter le pack (3 000 FCFA)</button>
+      </div>
+    `,
+  },
+  'vs-2027': {
+    title: 'Démo en direct : Pack 5 animations Bonne Année 2027 (3 000 FCFA)',
+    html: `
+      <p>Aperçu d'une animation festive Nouvel An 2027 avec particules dorées :</p>
+      <canvas id="studioCanvas" class="studio-canvas"></canvas>
+      <div style="margin-top:16px;text-align:right;">
+        <button class="btn btn-primary btn-sm" onclick="window.open('https://wa.me/${whatsappNumber}?text=' + encodeURIComponent('Bonjour Thiès Digital Lab, je veux acheter le Pack 5 animations Bonne Année 2027 (3 000 FCFA).'), '_blank')">Acheter le pack (3 000 FCFA)</button>
+      </div>
+    `,
+  },
+  'vs-web': {
+    title: 'Démo en direct : Pack 10 effets visuels web (5 000 FCFA)',
+    html: `
+      <p>Aperçu d'un arrière-plan interactif à particules lumineuses orange :</p>
+      <canvas id="studioCanvas" class="studio-canvas"></canvas>
+      <div style="margin-top:16px;text-align:right;">
+        <button class="btn btn-primary btn-sm" onclick="window.open('https://wa.me/${whatsappNumber}?text=' + encodeURIComponent('Bonjour Thiès Digital Lab, je veux acheter le Pack 10 effets visuels web (5 000 FCFA).'), '_blank')">Acheter le pack (5 000 FCFA)</button>
+      </div>
+    `,
+  },
 };
+
+let animFrameId = null;
+
+function startStudioDemo(mode) {
+  const canvas = document.getElementById('studioCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = canvas.offsetWidth || 560;
+  canvas.height = 240;
+
+  const particles = Array.from({ length: 45 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 3 + 1.5,
+    vx: (Math.random() - 0.5) * 0.8,
+    vy: mode === 'vs-noel' ? Math.random() * 1.4 + 0.6 : (Math.random() - 0.5) * 1.2,
+  }));
+
+  function draw() {
+    ctx.fillStyle = '#0B1F33';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.y > canvas.height) p.y = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.x < 0) p.x = canvas.width;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = mode === 'vs-noel' ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 138, 0, 0.85)';
+      ctx.fill();
+    });
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 26px Inter, sans-serif';
+    const label =
+      mode === 'vs-noel'
+        ? 'Joyeux Noël 2026'
+        : mode === 'vs-2027'
+        ? 'Bonne Année 2027'
+        : 'Thiès Digital Lab • Visual Studio';
+    ctx.fillText(label, canvas.width / 2, canvas.height / 2 + 8);
+
+    animFrameId = requestAnimationFrame(draw);
+  }
+
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  draw();
+}
 
 function initExcelSim() {
   let total = 2000;
@@ -131,10 +214,17 @@ document.querySelectorAll('.preview-btn').forEach((btn) => {
     modalBody.innerHTML = item.html;
     modal.classList.add('open');
     if (key === 'excel') initExcelSim();
+    if (key.startsWith('vs-')) startStudioDemo(key);
   });
 });
 
-closeModal.addEventListener('click', () => modal.classList.remove('open'));
+closeModal.addEventListener('click', () => {
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  modal.classList.remove('open');
+});
 modal.addEventListener('click', (e) => {
-  if (e.target === modal) modal.classList.remove('open');
+  if (e.target === modal) {
+    if (animFrameId) cancelAnimationFrame(animFrameId);
+    modal.classList.remove('open');
+  }
 });
