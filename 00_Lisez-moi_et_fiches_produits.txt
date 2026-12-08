@@ -1,0 +1,27 @@
+THIÈS DIGITAL LAB — LOT DE 3 PRODUITS NUMÉRIQUES
+Slogan : Le numérique au service de vos ambitions.
+
+CONTENU
+1) 01_Tableau_Gestion_Commerciale.xlsx
+   Tableau de bord, ventes, dépenses, stock et bilan mensuel.
+   Prix public suggéré : 3 000 FCFA.
+   Les trois premières lignes sont des exemples fictifs à remplacer.
+
+2) 02_Pack_Fiches_Revision_Geographie_SIG.pdf
+   Six fiches : SIG, raster/vecteur, coordonnées/projections, télédétection,
+   opérations QGIS et exercices corrigés.
+   Prix public suggéré : 2 000 FCFA.
+
+3) 03_Ebook_Lancer_Activite_Numerique.pdf
+   Guide de démarrage, création du produit, page de vente, promotion
+   et plan d'action sur sept jours.
+   Prix public suggéré : 3 500 FCFA.
+
+AVANT LA MISE EN VENTE
+- Ouvre et teste chaque fichier sur ton ordinateur.
+- Personnalise les coordonnées de contact et les visuels de ta boutique.
+- Pour Excel, utilise de préférence Microsoft Excel ou LibreOffice Calc récent.
+  Les formules se recalculent à l'ouverture.
+- Les contenus sont des supports pédagogiques généraux. Adapte les fiches
+  aux programmes de cours et vérifie les conditions actuelles de Chariow.
+- Les prix sont des suggestions, pas une promesse de ventes.

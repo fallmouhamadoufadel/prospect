@@ -85,7 +85,10 @@
           </div>
           <div class="card-footer">
             <span class="price">À partir de 2 000 FCFA</span>
-            <button class="btn btn-primary btn-sm order-btn" data-item="Ebook / Guide pratique">Acheter</button>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-sm preview-btn" data-preview="fiches">Aperçu</button>
+              <button class="btn btn-primary btn-sm order-btn" data-item="Ebook / Guide pratique">Acheter</button>
+            </div>
           </div>
         </article>
 
@@ -103,7 +106,11 @@
           </div>
           <div class="card-footer">
             <span class="price">À partir de 2 500 FCFA</span>
-            <button class="btn btn-primary btn-sm order-btn" data-item="Modèle / Document numérique">Acheter</button>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-sm preview-btn" data-preview="cv">Aperçu CV</button>
+              <button class="btn btn-outline btn-sm preview-btn" data-preview="excel">Simuler Excel</button>
+              <button class="btn btn-primary btn-sm order-btn" data-item="Modèle / Document numérique">Acheter</button>
+            </div>
           </div>
         </article>
 
@@ -121,7 +128,10 @@
           </div>
           <div class="card-footer">
             <span class="price">À partir de 1 500 FCFA</span>
-            <button class="btn btn-primary btn-sm order-btn" data-item="Support pédagogique">Acheter</button>
+            <div class="card-actions">
+              <button class="btn btn-outline btn-sm preview-btn" data-preview="fiches">Aperçu</button>
+              <button class="btn btn-primary btn-sm order-btn" data-item="Support pédagogique">Acheter</button>
+            </div>
           </div>
         </article>
       </div>
@@ -223,6 +233,17 @@
       <p>Thiès, Sénégal</p>
     </div>
   </footer>
+
+  <!-- Modal de simulation interactive -->
+  <div class="modal-overlay" id="previewModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle">Aperçu du produit</h3>
+        <button class="modal-close" id="closeModal" aria-label="Fermer">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
