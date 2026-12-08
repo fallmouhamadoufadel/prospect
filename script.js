@@ -132,12 +132,12 @@ const previews = {
     `,
   },
   'vs-web': {
-    title: 'Démo en direct : Pack 10 effets visuels web (5 000 FCFA)',
+    title: 'Démo en direct : Pack 10 effets visuels web (600 FCFA)',
     html: `
       <p>Aperçu d'un arrière-plan interactif à particules lumineuses orange :</p>
       <canvas id="studioCanvas" class="studio-canvas"></canvas>
       <div style="margin-top:16px;text-align:right;">
-        <a href="https://qoqnhxpr.mychariow.com/prd_hj99ww3b/checkout" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Acheter le pack (5 000 FCFA)</a>
+        <a href="https://qoqnhxpr.mychariow.com/prd_hj99ww3b/checkout" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Acheter le pack (600 FCFA)</a>
       </div>
     `,
   },
