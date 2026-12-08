@@ -295,7 +295,32 @@ body {
 .card p {
   color: var(--text-muted);
   font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.product-examples {
+  list-style: none;
   margin-bottom: 20px;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.product-examples li {
+  position: relative;
+  padding-left: 14px;
+  margin-bottom: 8px;
+}
+
+.product-examples li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--orange);
+  font-weight: 800;
+}
+
+.product-examples strong {
+  color: var(--navy);
 }
 
 .card-footer {
