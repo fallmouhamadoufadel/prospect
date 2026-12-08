@@ -137,7 +137,7 @@ const previews = {
       <p>Aperçu d'un arrière-plan interactif à particules lumineuses orange :</p>
       <canvas id="studioCanvas" class="studio-canvas"></canvas>
       <div style="margin-top:16px;text-align:right;">
-        <button class="btn btn-primary btn-sm" onclick="window.open('https://wa.me/${whatsappNumber}?text=' + encodeURIComponent('Bonjour Thiès Digital Lab, je veux acheter le Pack 10 effets visuels web (5 000 FCFA).'), '_blank')">Acheter le pack (5 000 FCFA)</button>
+        <a href="https://qoqnhxpr.mychariow.com/prd_hj99ww3b/checkout" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Acheter le pack (5 000 FCFA)</a>
       </div>
     `,
   },
