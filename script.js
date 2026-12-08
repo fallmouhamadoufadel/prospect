@@ -21,12 +21,22 @@ document.querySelectorAll('.order-btn').forEach((btn) => {
   });
 });
 
-// Formulaire de demande rapide -> redirection WhatsApp
+// Formulaire de demande rapide -> réponse automatique + redirection WhatsApp
 document.getElementById('quickForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const name = document.getElementById('clientName').value.trim();
   const subject = document.getElementById('clientSubject').value.trim();
   const details = document.getElementById('clientMessage').value.trim();
+
+  let statusEl = document.getElementById('formAutoReply');
+  if (!statusEl) {
+    statusEl = document.createElement('p');
+    statusEl.id = 'formAutoReply';
+    statusEl.style.cssText =
+      'margin-top:8px;padding:10px;border-radius:6px;background:#E6FFFA;color:#102A43;font-size:0.88rem;font-weight:600;';
+    e.target.appendChild(statusEl);
+  }
+  statusEl.textContent = `Merci ${name} ! Votre demande pour « ${subject} » est prête. Ouverture de WhatsApp...`;
 
   const message = encodeURIComponent(
     `Bonjour Thiès Digital Lab,\nNom : ${name}\nSujet : ${subject}\nMessage : ${details}`
